@@ -796,7 +796,7 @@ class Client:
             if take_money and money: self.send(0x15E)
             for _ in range(count):
                 slot, item, quantity, display, suffix, prop, status = r.read("B5IB")
-                if status == 0 and (item_ids is None or item in item_ids): self.send(0x108, pack("B", slot))
+                if status in (0, 4) and (item_ids is None or item in item_ids): self.send(0x108, pack("B", slot))
         finally:
             after = self.sequence
             self.send(0x15F, pack("Q", guid))
